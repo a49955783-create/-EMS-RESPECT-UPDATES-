@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تحديث مركز العمليات للصحة</title>
+    <link rel="icon" type="image/png" href="./logo-left.png" />
+</head>
+  <body>
+  <div id="global-copy-toast" aria-live="polite">تم النسخ</div>
+
+  <!-- Intro overlay: polished EMS ambulance effect (no sound) -->
+  <div id="intro-overlay" aria-hidden="true">
+    <div class="intro-card">
+      <div class="siren"><span class="light red"></span><span class="light blue"></span></div>
+      <div class="intro-title">EMS</div>
+      <div class="heartbeat"><span></span></div>
+    </div>
+  </div>
+  <script>
+    (function(){
+      var el = document.getElementById('intro-overlay');
+      if(!el) return;
+      setTimeout(function(){ el.classList.add('hide'); }, 1400);
+      el.addEventListener('transitionend', function(){ el.remove && el.remove(); }, { once:true });
+    })();
+  </script>
+
+    <div id="root"></div>
+    <script type="module" src="./src/main.jsx"></script>
+  
+<script>
+// v62: Show green 'تم النسخ' toast on copy button click (desktop & mobile)
+(function(){
+  function nearestButton(el){ return el && (el.tagName==='BUTTON' ? el : el.closest && el.closest('button')); }
+  document.addEventListener('click', function(e){
+    var btn = nearestButton(e.target);
+    if(!btn) return;
+    var txt = (btn.textContent || '').trim();
+    if(/نسخ\s*النتيجة/.test(txt)){
+      var t = document.getElementById('global-copy-toast');
+      if(!t) return;
+      t.classList.add('show');
+      setTimeout(function(){ t.classList.remove('show'); }, 1200);
+    }
+  }, true);
+})();
+</script>
+
+</body>
+</html>
